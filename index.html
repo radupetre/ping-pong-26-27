@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Radu joacă ping-pong</title>
+  <meta name="claude:search" content="A warm, bilingual (Romanian and English) family page following one amateur table tennis player's league season. It shows headline stats cards, a match-by-match timeline with team results and photos, a ranking-points chart and the division table. Similar to a personal sports season tracker or scrapbook.">
+  <meta name="description" content="Sezonul lui Radu în liga de tenis de masă Central London, Divizia 6, cu echipa Flick TTC 6.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏓</text></svg>">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip" href="#main" data-i18n="skip">Sari la conținut</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <div>
+        <h1 data-i18n="title">Radu joacă ping-pong</h1>
+        <p class="subtitle" data-i18n="subtitle">Joc în liga Central London, Divizia 6, pentru echipa Flick TTC 6.</p>
+      </div>
+      <div class="lang" role="group" aria-label="Limba / Language">
+        <button type="button" data-lang="ro" aria-pressed="true">RO</button>
+        <button type="button" data-lang="en" aria-pressed="false">EN</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="wrap">
+    <p class="loading" id="loading" data-i18n="loading">Se încarcă…</p>
+
+    <section aria-labelledby="h-cards" class="block">
+      <h2 id="h-cards" class="visually-hidden" data-i18n="cardsHeading">Pe scurt</h2>
+      <div class="cards" id="cards"></div>
+    </section>
+
+    <section aria-labelledby="h-timeline" class="block">
+      <div class="block-head">
+        <h2 id="h-timeline" data-i18n="timelineHeading">Sezonul, meci cu meci</h2>
+        <ul class="legend" id="legend"></ul>
+      </div>
+      <div class="timeline-scroller">
+        <ol class="timeline" id="timeline"></ol>
+      </div>
+      <div class="night-detail" id="night-detail" aria-live="polite"></div>
+    </section>
+
+    <section aria-labelledby="h-chart" class="block two-col">
+      <div class="panel">
+        <h2 id="h-chart" data-i18n="chartHeading">Puncte de clasament</h2>
+        <p class="muted" id="chart-sub"></p>
+        <div id="chart"></div>
+      </div>
+      <div class="panel">
+        <h2 data-i18n="tableHeading">Clasamentul Diviziei 6</h2>
+        <div id="table"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <nav aria-labelledby="h-links">
+        <h2 id="h-links" data-i18n="linksHeading">Pe site-ul ligii</h2>
+        <ul class="links" id="links"></ul>
+      </nav>
+      <p class="muted" id="updated"></p>
+    </div>
+  </footer>
+
+  <dialog id="photo-dialog" class="photo-dialog">
+    <form method="dialog"><button class="close" data-i18n-aria="close" aria-label="Închide">×</button></form>
+    <figure>
+      <img id="photo-img" alt="">
+      <figcaption id="photo-cap"></figcaption>
+    </figure>
+  </dialog>
+
+  <dialog id="info-dialog" class="info-dialog" aria-labelledby="info-title">
+    <form method="dialog"><button class="close" data-i18n-aria="close" aria-label="Închide">×</button></form>
+    <h2 id="info-title" data-i18n="potmTitle">Jucătorul meciului</h2>
+    <p data-i18n="potmInfo"></p>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>

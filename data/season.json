@@ -1,0 +1,80 @@
+{
+  "updated": "2026-12-18",
+  "source": "https://www.tabletennis365.com/CentralLondon",
+  "season": "Winter 2026-27",
+  "player": {
+    "name": "Radu Petre",
+    "resultsId": 415244,
+    "rankingId": 102173,
+    "team": "Flick TTC 6",
+    "division": "Division Six",
+    "played": 15,
+    "won": 13,
+    "potm": 3
+  },
+  "ranking": {
+    "position": 884,
+    "previousPosition": 1026,
+    "current": 289,
+    "provisional": 379,
+    "seasonStart": 108,
+    "monthChange": 90,
+    "seasonChange": 181,
+    "lastUpdated": "2026-12-16"
+  },
+  "homeVenue": "Decathlon Surrey Quays",
+  "table": [
+    { "pos": 1,  "team": "Flick TTC 6",               "p": 9, "w": 8, "d": 1, "l": 0, "pts": 98 },
+    { "pos": 2,  "team": "TJ TTC 3",                  "p": 9, "w": 6, "d": 2, "l": 1, "pts": 91 },
+    { "pos": 3,  "team": "Flick TTC 7",               "p": 9, "w": 6, "d": 1, "l": 2, "pts": 89 },
+    { "pos": 4,  "team": "Table Tennis Fight Club 4", "p": 8, "w": 6, "d": 1, "l": 1, "pts": 77 },
+    { "pos": 5,  "team": "St Katharines Trust 7",     "p": 9, "w": 4, "d": 0, "l": 5, "pts": 71 },
+    { "pos": 6,  "team": "Irving 4",                  "p": 9, "w": 3, "d": 0, "l": 6, "pts": 63 },
+    { "pos": 7,  "team": "Fulham Brunswick 5",        "p": 7, "w": 2, "d": 1, "l": 4, "pts": 51 },
+    { "pos": 8,  "team": "Highbury 6",                "p": 8, "w": 2, "d": 0, "l": 6, "pts": 44 },
+    { "pos": 9,  "team": "Morpeth 13 Jr",             "p": 8, "w": 1, "d": 0, "l": 7, "pts": 43 },
+    { "pos": 10, "team": "Clissold 5",                "p": 8, "w": 1, "d": 0, "l": 7, "pts": 42 }
+  ],
+  "next": {
+    "date": "2027-01-06T19:00",
+    "opponent": "TJ TTC 3",
+    "homeAway": "H",
+    "venue": "Decathlon Surrey Quays"
+  },
+  "nights": [
+    { "date": "2026-10-06", "opponent": "TJ TTC 3", "homeAway": "A", "result": "W", "score": "6-4", "potm": "Siddhartha Gurung", "matchId": 464297,
+      "games": [
+        { "opponent": "Fatiu Isiaku", "sets": "11-9 11-8 6-11 7-11 6-11", "result": "L", "points": -1 },
+        { "opponent": "Matt Jones", "sets": "11-2 9-11 8-11 6-11", "result": "L", "points": -1 },
+        { "opponent": "Kin Wai Hui", "sets": "10-12 11-8 5-11 11-9 11-9", "result": "W", "points": 25 }
+      ] },
+    { "date": "2026-10-14", "opponent": "Flick TTC 7", "homeAway": "H", "result": "W", "score": "7-3", "potm": "Thomas Muellners", "games": [] },
+    { "date": "2026-10-30", "opponent": "Morpeth 13 Jr", "homeAway": "A", "result": "W", "score": "10-0", "potm": "Radu Petre", "matchId": 482085,
+      "games": [
+        { "opponent": "Yuchen Zheng", "sets": "11-4 9-11 11-6 11-4", "result": "W", "points": 25 },
+        { "opponent": "Joel Krutskih", "sets": "11-4 11-5 11-5", "result": "W", "points": 4 },
+        { "opponent": "Piro Zhifan Hau", "sets": "12-10 11-6 11-6", "result": "W", "points": 3 }
+      ] },
+    { "date": "2026-11-04", "opponent": "Table Tennis Fight Club 4", "homeAway": "H", "result": "W", "score": "8-2", "potm": "Agshin Nabiyev", "games": [] },
+    { "date": "2026-11-11", "opponent": "Fulham Brunswick 5", "homeAway": "A", "result": "D", "score": "5-5", "potm": "Radu Petre", "matchId": 555086,
+      "games": [
+        { "opponent": "Zaher Nasser", "sets": "11-7 11-5 13-11", "result": "W", "points": 20 },
+        { "opponent": "Oscar Sterling", "sets": "7-11 11-9 11-5 11-9", "result": "W", "points": 20 },
+        { "opponent": "Oscar Dubois", "sets": "12-10 11-7 7-11 7-11 11-4", "result": "W", "points": 25 }
+      ] },
+    { "date": "2026-11-18", "opponent": "Highbury 6", "homeAway": "H", "result": "W", "score": "9-1", "potm": "Thomas Muellners", "games": [] },
+    { "date": "2026-12-02", "opponent": "Clissold 5", "homeAway": "H", "result": "W", "score": "10-0", "potm": "Thomas Muellners", "games": [] },
+    { "date": "2026-12-08", "opponent": "Irving 4", "homeAway": "A", "result": "W", "score": "8-2", "potm": "Radu Petre", "matchId": 661373,
+      "games": [
+        { "opponent": "Ken Brady", "sets": "11-5 11-9 11-6", "result": "W", "points": 25 },
+        { "opponent": "Gaurav Lakhotia", "sets": "11-9 11-5 11-9", "result": "W", "points": 9 },
+        { "opponent": "Steve McLean", "sets": "11-7 11-9 11-7", "result": "W", "points": 25 }
+      ] },
+    { "date": "2026-12-16", "opponent": "St Katharines Trust 7", "homeAway": "H", "result": "W", "score": "8-2", "potm": "Thomas Muellners", "matchId": 669158,
+      "games": [
+        { "opponent": "Ceri Jones", "sets": "11-5 11-3 11-7", "result": "W", "points": 20 },
+        { "opponent": "Senthoran Perananthan", "sets": "11-9 11-8 11-13 9-11 11-9", "result": "W", "points": 5 },
+        { "opponent": "Ugur Yukseloglu", "sets": "4-11 11-6 11-5 11-3", "result": "W", "points": 6 }
+      ] }
+  ]
+}
