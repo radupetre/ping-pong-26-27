@@ -35,3 +35,8 @@ An optional `"thumb"` field can point to a smaller version for the timeline.
 After a match night, add a new entry to `nights` in `data/season.json` (copy the previous one),
 update `table`, `ranking`, `next` and `updated`. Games are listed in the order played; set scores are
 written Radu-first (`"11-7 9-11 11-5 11-3"`). Points come from the head-to-head page on TT365.
+
+## After changing `style.css` or `app.js`
+
+Bump the `?v=` number on their links in `index.html`, so browsers fetch the new version straight away
+instead of using a cached copy for up to 10 minutes.
