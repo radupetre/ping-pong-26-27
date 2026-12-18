@@ -127,8 +127,11 @@
     }
   };
 
+  // English is kept in the code but switched off for now. Set SHOW_EN = true to bring back the RO/EN switch.
+  const SHOW_EN = false;
   let lang = "ro";
-  try { lang = localStorage.getItem("lang") === "en" ? "en" : "ro"; } catch (e) { /* storage unavailable */ }
+  if (SHOW_EN) { try { lang = localStorage.getItem("lang") === "en" ? "en" : "ro"; } catch (e) { /* storage unavailable */ } }
+  else { const sw = document.querySelector(".lang"); if (sw) sw.hidden = true; }
 
   let DATA = null, PHOTOS = [], selected = null;
 
@@ -218,7 +221,7 @@
         : `<span class="reserve">${esc(t("reserve"))}</span>`;
       const star = n.potm === DATA.player.name ? `${STAR}<span class="visually-hidden"> ${esc(t("legendPotm"))}</span>` : "";
       const thumb = ph ? `<button type="button" class="thumb" data-photo="${esc(n.date)}" aria-label="${esc(t("photoOf", { c: ph[lang] || ph.ro }))}"><img src="${esc(ph.thumb || ph.image)}" alt=""></button>` : "";
-      return `<li class="stop">${thumb}
+      return `<li class="stop${ph ? " has-thumb" : ""}">${thumb}
         <button type="button" class="stop-btn" data-i="${i}" aria-pressed="${selected === i}">
           <span class="date">${esc(fmtDate(n.date))}</span>
           <span class="opp">${esc(t("vs", { o: n.opponent }))}</span>
@@ -260,7 +263,7 @@
     const card = n.matchId ? ` · <a href="${DATA.source}/Results/MatchCard?matchId=${n.matchId}" target="_blank" rel="noopener">${esc(t("matchCard"))} ↗</a>` : "";
     const games = n.games.length
       ? `<ul class="games" aria-label="${esc(t("raduGames"))}">${n.games.map(g => {
-          const sets = parseSets(g.sets).map(([a, b]) => `<span class="${a > b ? "set-won" : "set-lost"}">${a}–${b}</span>`).join(" ");
+          const sets = parseSets(g.sets).map(([a, b]) => `<span class="set ${a > b ? "won" : "lost"}">${a}–${b}</span>`).join("");
           const pts = g.points || 0;
           return `<li class="game ${g.result}"><span class="res pill ${g.result}"><span aria-hidden="true">${t("res")[g.result]}</span><span class="visually-hidden">${esc(g.result === "W" ? t("won") : t("lost"))}</span></span>
             <span class="who">${esc(g.opponent)}</span><span class="sets">${sets}</span>
@@ -277,7 +280,7 @@
     const list = DATA.nights.map((n, i) => ({ n, i })).reverse();
     $("#nights").innerHTML = list.map(({ n, i }) => {
       const id = "night-" + n.date;
-      const isOpen = first ? i === selected : openNow.has(id);
+      const isOpen = first ? (i === selected || !!photoFor(n.date)) : openNow.has(id);
       const w = n.games.filter(g => g.result === "W").length, l = n.games.length - w;
       const mine = n.games.length ? `<span class="mini">${n.games.map(g => `<span class="dot ${g.result}" aria-hidden="true"></span>`).join("")}<span class="visually-hidden">${esc(t("raduDots", { w, l }))}</span></span>` : `<span class="reserve">${esc(t("reserve"))}</span>`;
       const star = n.potm === DATA.player.name ? `${STAR}<span class="visually-hidden"> ${esc(t("legendPotm"))}</span>` : "";
