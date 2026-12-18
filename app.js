@@ -10,6 +10,7 @@
       loading: "Se încarcă…",
       cardsHeading: "Pe scurt",
       timelineHeading: "Sezonul, meci cu meci",
+      nightsHeading: "Serile de meci",
       chartHeading: "Puncte de clasament",
       tableHeading: "Clasamentul Diviziei 6",
       linksHeading: "Pe site-ul ligii",
@@ -34,7 +35,7 @@
       recordLabel: "Meciuri câștigate",
       recordSub: "din {p} jucate",
       home: "Acasă", away: "În deplasare",
-      res: { W: "V", D: "E", L: "Î" },
+      res: { W: "W", D: "D", L: "L" },
       resLong: { W: "Victorie", D: "Egal", L: "Înfrângere" },
       reserve: "rezervă",
       reserveLong: "Radu a fost rezervă în această seară.",
@@ -55,7 +56,7 @@
       chartSub: "Câte puncte a câștigat Radu în fiecare seară. Total în sezon: {t}.",
       chartAria: "Grafic: punctele de clasament ale lui Radu cresc de la 0 la {t} în {n} seri.",
       start: "Start",
-      thPos: "Loc", thTeam: "Echipa", thP: "J", thW: "V", thD: "E", thL: "Î", thPts: "Pct",
+      thPos: "Loc", thTeam: "Echipa", thP: "J", thW: "W", thD: "D", thL: "L", thPts: "Pct",
       thPAbbr: "Jucate", thWAbbr: "Victorii", thDAbbr: "Egaluri", thLAbbr: "Înfrângeri", thPtsAbbr: "Puncte",
       linkMe: "Rezultatele mele", linkH2H: "Meci cu meci (puncte)", linkRank: "Profilul de clasament",
       linkTeam: "Echipa Flick TTC 6", linkTables: "Tabelul diviziilor", linkRanking: "Clasamentul ligii",
@@ -70,6 +71,7 @@
       loading: "Loading…",
       cardsHeading: "At a glance",
       timelineHeading: "The season, match by match",
+      nightsHeading: "Match nights",
       chartHeading: "Ranking points",
       tableHeading: "Division 6 table",
       linksHeading: "On the league website",
@@ -142,6 +144,7 @@
   const fmtDate = (iso, opts) => new Intl.DateTimeFormat(locale(), opts || { day: "numeric", month: "short" }).format(new Date(iso + (iso.length === 10 ? "T12:00" : "")));
   const ordinal = n => n + ({ 1: "st", 2: "nd", 3: "rd" }[(n % 100 > 10 && n % 100 < 14) ? 0 : n % 10] || "th");
   const signed = n => (n > 0 ? "+" : n < 0 ? "−" : "") + Math.abs(n);
+  const STAR = '<svg class="star" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2.6l2.75 5.72 6.25.86-4.55 4.36 1.12 6.2L12 16.77l-5.57 2.97 1.12-6.2L3 9.18l6.25-.86z"/></svg>';
   const parseSets = s => s.trim().split(/\s+/).map(x => x.split("-").map(Number));
 
   /* ---------- statistics ---------- */
@@ -180,10 +183,10 @@
     const teamSub = tr.l === 0 ? t("teamUnbeaten", { w: tr.w, d: tr.d }) : t("teamRecord", { w: tr.w, d: tr.d, l: tr.l });
     const big = (key, vars, numKey) => esc(t(key, vars)).replace(String(vars[numKey]), `<span class="num">${vars[numKey]}</span>`);
     $("#cards").innerHTML = `
-      <div class="card hero"><span class="line">${big("streakBig", { n: S.streak }, "n")}</span></div>
+      <div class="card hero"><span class="line">${big("streakBig", { n: S.streak }, "n")}</span><span class="streak-dots" aria-hidden="true">${'<span class="dot W streak"></span>'.repeat(S.streak)}</span></div>
       <div class="card"><span class="line">${big("straightLabel", { n: S.straight }, "n")}</span><span class="sub">${esc(t("straightSub", { w: S.wins }))}</span></div>
       <div class="card"><button type="button" class="info-btn" id="potm-info" aria-label="${esc(t("potmInfoBtn"))}">i</button>
-        <span class="line">${big("potmLine", { n: S.potm }, "n")} <span class="star" aria-hidden="true">★</span></span><span class="sub">${esc(t("potmSub", { nights: S.played.length }))}</span></div>
+        <span class="line">${big("potmLine", { n: S.potm }, "n")} ${STAR}</span><span class="sub">${esc(t("potmSub", { nights: S.played.length }))}</span></div>
       <div class="card"><span class="line">${lang === "en" ? esc(t("teamLabel", { ord: ordinal(tr.pos) })).replace(ordinal(tr.pos), `<span class="num">${ordinal(tr.pos)}</span>`) : big("teamLabel", { pos: tr.pos }, "pos")}</span><span class="sub">${esc(teamSub)}</span></div>
       <div class="card"><span class="line">${big("rankLine", { pos: r.position }, "pos")}</span><span class="sub ${moved >= 0 ? "up" : ""}">${esc(t(moved >= 0 ? "rankSub" : "rankSubDown", { n: Math.abs(moved), prev: r.previousPosition }))}</span></div>`;
     $("#potm-info").addEventListener("click", () => {
@@ -197,7 +200,7 @@
       <li><span class="dot W" aria-hidden="true"></span>${esc(t("legendWin"))}</li>
       <li><span class="dot L" aria-hidden="true"></span>${esc(t("legendLoss"))}</li>
       <li><span class="dot W streak" aria-hidden="true"></span>${esc(t("legendStreak"))}</li>
-      <li><span class="star" aria-hidden="true">★</span>${esc(t("legendPotm"))}</li>
+      <li>${STAR}${esc(t("legendPotm"))}</li>
       <li>📷 ${esc(t("legendPhoto"))}</li>`;
   }
 
@@ -213,7 +216,7 @@
         ? n.games.map(g => `<span class="dot ${g.result}${S.streakSet.has(S.games.find(x => x.night === n && x.opponent === g.opponent)) ? " streak" : ""}" aria-hidden="true"></span>`).join("") +
           `<span class="visually-hidden">${esc(t("raduDots", { w, l }))}</span>`
         : `<span class="reserve">${esc(t("reserve"))}</span>`;
-      const star = n.potm === DATA.player.name ? `<span class="star" title="${esc(t("legendPotm"))}">★<span class="visually-hidden"> ${esc(t("legendPotm"))}</span></span>` : "";
+      const star = n.potm === DATA.player.name ? `${STAR}<span class="visually-hidden"> ${esc(t("legendPotm"))}</span>` : "";
       const thumb = ph ? `<button type="button" class="thumb" data-photo="${esc(n.date)}" aria-label="${esc(t("photoOf", { c: ph[lang] || ph.ro }))}"><img src="${esc(ph.thumb || ph.image)}" alt=""></button>` : "";
       return `<li class="stop">${thumb}
         <button type="button" class="stop-btn" data-i="${i}" aria-pressed="${selected === i}">
@@ -239,39 +242,53 @@
     $("#timeline").querySelectorAll(".stop-btn[data-i]").forEach(b => b.addEventListener("click", () => {
       selected = Number(b.dataset.i);
       $("#timeline").querySelectorAll(".stop-btn[data-i]").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
-      renderDetail();
+      const d = document.getElementById("night-" + DATA.nights[selected].date);
+      if (d) { d.open = true; d.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" }); d.querySelector("summary").focus({ preventScroll: true }); }
     }));
     $("#timeline").querySelectorAll(".thumb").forEach(b => b.addEventListener("click", () => openPhoto(b.dataset.photo)));
     const sc = $(".timeline-scroller"), cur = $("#timeline .stop-btn[aria-pressed=true]");
     if (sc && cur) { const li = cur.parentElement; sc.scrollLeft = Math.max(0, li.offsetLeft + li.offsetWidth + 140 - sc.clientWidth); }
   }
 
-  function renderDetail() {
-    const n = DATA.nights[selected];
-    if (!n) { $("#night-detail").innerHTML = ""; return; }
+  function nightBody(n) {
     const ph = photoFor(n.date);
     const meta = [
       n.homeAway === "H" ? `${t("home")}${DATA.homeVenue ? " · " + DATA.homeVenue : ""}` : t("away"),
       t("teamResult", { r: t("resLong")[n.result], s: n.score.replace("-", "–") }),
-      n.potm ? t("potmIs", { p: n.potm === DATA.player.name ? "Radu ★" : n.potm }) : ""
+      n.potm ? t("potmIs", { p: n.potm === DATA.player.name ? "Radu" : n.potm }) : ""
     ].filter(Boolean).map(esc).join(" · ");
+    const card = n.matchId ? ` · <a href="${DATA.source}/Results/MatchCard?matchId=${n.matchId}" target="_blank" rel="noopener">${esc(t("matchCard"))} ↗</a>` : "";
     const games = n.games.length
-      ? `<h4 class="visually-hidden">${esc(t("raduGames"))}</h4><ul class="games">${n.games.map(g => {
-          const sets = parseSets(g.sets).map(([a, b]) => `<span class="${a > b ? "set-won" : ""}">${a}–${b}</span>`).join(" &nbsp; ");
+      ? `<ul class="games" aria-label="${esc(t("raduGames"))}">${n.games.map(g => {
+          const sets = parseSets(g.sets).map(([a, b]) => `<span class="${a > b ? "set-won" : "set-lost"}">${a}–${b}</span>`).join(" ");
           const pts = g.points || 0;
-          return `<li class="game"><span class="res pill ${g.result}"><span aria-hidden="true">${t("res")[g.result]}</span><span class="visually-hidden">${esc(g.result === "W" ? t("won") : t("lost"))}</span></span>
+          return `<li class="game ${g.result}"><span class="res pill ${g.result}"><span aria-hidden="true">${t("res")[g.result]}</span><span class="visually-hidden">${esc(g.result === "W" ? t("won") : t("lost"))}</span></span>
             <span class="who">${esc(g.opponent)}</span><span class="sets">${sets}</span>
             <span class="pts ${pts > 0 ? "pos" : pts < 0 ? "neg" : ""}">${signed(pts)}</span></li>`;
         }).join("")}</ul>`
-      : `<p class="muted" style="grid-column:1/-1;margin:0">${esc(t("reserveLong"))}</p>`;
-    const card = n.matchId ? ` · <a href="${DATA.source}/Results/MatchCard?matchId=${n.matchId}" target="_blank" rel="noopener">${esc(t("matchCard"))}</a>` : "";
-    $("#night-detail").innerHTML = `<article class="detail-card">
-      <div><h3>${esc(fmtDate(n.date, { weekday: "long", day: "numeric", month: "long" }))} · ${esc(n.opponent)}</h3>
-      <p class="detail-meta">${meta}${card}</p></div>
-      ${ph ? `<button type="button" class="detail-photo" aria-label="${esc(t("photoOf", { c: ph[lang] || ph.ro }))}"><img src="${esc(ph.thumb || ph.image)}" alt=""></button>` : "<span></span>"}
-      ${games}</article>`;
-    const dp = $("#night-detail .detail-photo");
-    if (dp) dp.addEventListener("click", () => openPhoto(n.date));
+      : `<p class="muted reserve-note">${esc(t("reserveLong"))}</p>`;
+    const photo = ph ? `<button type="button" class="detail-photo" data-photo="${esc(n.date)}" aria-label="${esc(t("photoOf", { c: ph[lang] || ph.ro }))}"><img src="${esc(ph.thumb || ph.image)}" alt=""></button>` : "";
+    return `<div class="night-body${ph ? " has-photo" : ""}"><div><p class="detail-meta">${meta}${card}</p>${games}</div>${photo}</div>`;
+  }
+
+  function renderNights() {
+    const openNow = new Set([...document.querySelectorAll("#nights details[open]")].map(d => d.id));
+    const first = !document.querySelector("#nights details");
+    const list = DATA.nights.map((n, i) => ({ n, i })).reverse();
+    $("#nights").innerHTML = list.map(({ n, i }) => {
+      const id = "night-" + n.date;
+      const isOpen = first ? i === selected : openNow.has(id);
+      const w = n.games.filter(g => g.result === "W").length, l = n.games.length - w;
+      const mine = n.games.length ? `<span class="mini">${n.games.map(g => `<span class="dot ${g.result}" aria-hidden="true"></span>`).join("")}<span class="visually-hidden">${esc(t("raduDots", { w, l }))}</span></span>` : `<span class="reserve">${esc(t("reserve"))}</span>`;
+      const star = n.potm === DATA.player.name ? `${STAR}<span class="visually-hidden"> ${esc(t("legendPotm"))}</span>` : "";
+      const cam = photoFor(n.date) ? `<span class="cam" aria-hidden="true">📷</span>` : "";
+      return `<details class="night" id="${id}"${isOpen ? " open" : ""}>
+        <summary><span class="s-date">${esc(fmtDate(n.date, { weekday: "short", day: "numeric", month: "short" }))}</span>
+          <span class="s-opp">${esc(n.opponent)} <span class="s-ha">· ${esc(n.homeAway === "H" ? t("home") : t("away"))}</span></span>
+          <span class="s-res"><span class="pill ${n.result}"><span class="visually-hidden">${esc(t("resLong")[n.result])} </span><span aria-hidden="true">${t("res")[n.result]}</span> ${esc(n.score.replace("-", "–"))}</span>${mine}${star}${cam}</span>
+        </summary>${nightBody(n)}</details>`;
+    }).join("");
+    $("#nights").querySelectorAll(".detail-photo").forEach(b => b.addEventListener("click", () => openPhoto(b.dataset.photo)));
   }
 
   function openPhoto(date) {
@@ -335,9 +352,9 @@
     renderCards(S);
     renderLegend();
     renderTimeline(S);
-    renderDetail();
     renderChart(S);
     renderTable();
+    renderNights();
     renderLinks();
   }
 
